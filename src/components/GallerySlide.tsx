@@ -77,6 +77,16 @@ const CARD_W  = 185
 const CARD_H  = 275
 const OVERLAP = 55   // how much cards overlap each other
 
+/**
+ * Los JPG originales son de cámara (hasta 2480×4000 = ~36 MB de bitmap
+ * decodificado cada uno). Servimos derivados WebP: 600px para las cards
+ * del grid/fan y 1200px sólo para el lightbox.
+ */
+const thumbSrc = (src: string) =>
+  src.replace('/gallery/', '/gallery/thumb/').replace(/\.jpe?g$/i, '.webp')
+const fullSrc = (src: string) =>
+  src.replace('/gallery/', '/gallery/full/').replace(/\.jpe?g$/i, '.webp')
+
 export function GallerySlide({ active }: Props) {
   const isMobile = useIsMobile()
   const [hovered,  setHovered]  = useState<number | null>(null)
@@ -143,7 +153,9 @@ export function GallerySlide({ active }: Props) {
               }}
             >
               <img
-                src={item.src} alt={item.name}
+                src={thumbSrc(item.src)} alt={item.name}
+                width={600} height={800}
+                loading="lazy" decoding="async"
                 style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top', display: 'block' }}
               />
               <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 50%)' }} />
@@ -193,7 +205,8 @@ export function GallerySlide({ active }: Props) {
                 {/* Photo */}
                 <div style={{ flex: '0 0 48%', overflow: 'hidden', position: 'relative' }}>
                   <img
-                    src={ITEMS[selected].src} alt={ITEMS[selected].name}
+                    src={fullSrc(ITEMS[selected].src)} alt={ITEMS[selected].name}
+                    decoding="async"
                     style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top', display: 'block' }}
                   />
                   {/* Close button on photo */}
@@ -350,8 +363,10 @@ export function GallerySlide({ active }: Props) {
               }}
             >
               <img
-                src={item.src}
+                src={thumbSrc(item.src)}
                 alt={item.name}
+                width={600} height={800}
+                loading="lazy" decoding="async"
                 style={{
                   width: '100%', height: '100%',
                   objectFit: 'cover', objectPosition: 'center top',
@@ -409,8 +424,8 @@ export function GallerySlide({ active }: Props) {
               background: 'rgba(0,0,0,0.85)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               zIndex: 100, pointerEvents: 'auto',
-              backdropFilter: 'blur(10px)',
-              WebkitBackdropFilter: 'blur(10px)',
+              // Sin backdrop-filter: bajo 85% de negro el blur no se ve, y a
+              // pantalla completa es de lo más caro que hay en GPU.
             }}
           >
             <motion.div
@@ -432,8 +447,9 @@ export function GallerySlide({ active }: Props) {
                 boxShadow: '0 24px 80px rgba(0,0,0,0.6)',
               }}>
                 <img
-                  src={ITEMS[selected].src}
+                  src={fullSrc(ITEMS[selected].src)}
                   alt={ITEMS[selected].name}
+                  decoding="async"
                   style={{
                     width: '100%', height: '100%',
                     objectFit: 'cover', objectPosition: 'center top', display: 'block',

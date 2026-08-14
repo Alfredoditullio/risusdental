@@ -22,6 +22,14 @@ export function ContactoSlide({ active }: Props) {
   const entryTl  = useRef<gsap.core.Timeline | null>(null)
   const [ctaHov, setCtaHov] = useState(false)
 
+  /**
+   * El embed de Maps es un documento completo (~5 MB de RAM + su propio JS).
+   * Lo montamos recién la primera vez que la slide se activa, y lo dejamos
+   * montado después para no re-pagar la carga al volver.
+   */
+  const [mapMounted, setMapMounted] = useState(false)
+  useEffect(() => { if (active) setMapMounted(true) }, [active])
+
   useEffect(() => {
     if (isMobile) return   // mobile usa CSS transitions, no GSAP refs disponibles
     entryTl.current?.kill()
@@ -118,7 +126,7 @@ export function ContactoSlide({ active }: Props) {
 
         {/* ── Map ── */}
         <div style={{ position: 'relative', borderRadius: 16, overflow: 'hidden', margin: '0 20px', height: 160, boxShadow: '0 12px 40px rgba(0,0,0,0.5), 0 0 0 1.5px rgba(255,255,255,0.14)' }}>
-          <iframe src={MAPS_EMBED} title="Ubicación Risus Dental" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 'none', filter: 'saturate(0.7) contrast(1.05) brightness(0.9)' }} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+          {mapMounted && <iframe src={MAPS_EMBED} title="Ubicación Risus Dental" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 'none', filter: 'saturate(0.7) contrast(1.05) brightness(0.9)' }} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />}
           <div style={{ position: 'absolute', inset: 0, background: 'conic-gradient(from 0deg, transparent 0deg, rgba(236,59,121,0.18) 40deg, transparent 41deg)', animation: active ? 'radar-spin-m 3.5s linear infinite' : 'none', pointerEvents: 'none', mixBlendMode: 'screen' }} />
           {[0, 0.8, 1.6].map(delay => (
             <div key={delay} style={{ position: 'absolute', left: '50%', top: '47%', width: 20, height: 20, borderRadius: '50%', border: '2px solid rgba(236,59,121,0.7)', animation: active ? `ring-out-m 2.4s ease-out ${delay}s infinite` : 'none', pointerEvents: 'none' }} />
@@ -229,19 +237,21 @@ export function ContactoSlide({ active }: Props) {
               boxShadow: '0 20px 60px rgba(0,0,0,0.55), 0 0 0 1.5px rgba(255,255,255,0.14)',
             }}
           >
-            {/* Google Maps iframe */}
-            <iframe
-              src={MAPS_EMBED}
-              title="Ubicación Risus Dental"
-              style={{
-                position: 'absolute', inset: 0,
-                width: '100%', height: '100%',
-                border: 'none',
-                filter: 'saturate(0.7) contrast(1.05) brightness(0.9)',
-              }}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
+            {/* Google Maps iframe — montado sólo tras la primera activación */}
+            {mapMounted && (
+              <iframe
+                src={MAPS_EMBED}
+                title="Ubicación Risus Dental"
+                style={{
+                  position: 'absolute', inset: 0,
+                  width: '100%', height: '100%',
+                  border: 'none',
+                  filter: 'saturate(0.7) contrast(1.05) brightness(0.9)',
+                }}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            )}
 
             {/* Radar sweep — conic gradient que gira */}
             <div style={{

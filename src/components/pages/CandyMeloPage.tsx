@@ -1,5 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import { useNormalPage } from '../../hooks/useNormalPage'
+import { useSeo } from '../../hooks/useSeo'
+import { ROUTE_SEO } from '../../data/site'
 
 const EXTERNAL_URL = '#'
 
@@ -13,9 +15,10 @@ const PILLARS = [
   { emoji: '❤️', title: 'Comunidad con valores', desc: 'Una audiencia que comparte disfrute, autocuidado y una sonrisa que cuenta su historia.' },
 ]
 
-export function CandyMeloPage() {
+export default function CandyMeloPage() {
   const navigate = useNavigate()
   useNormalPage()
+  useSeo(ROUTE_SEO.candyMelo)
 
   return (
     <div className="normal-page" style={{ fontFamily: 'inherit', background: BG, minHeight: '100svh', color: 'white', position: 'relative' }}>

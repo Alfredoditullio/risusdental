@@ -1,7 +1,5 @@
-import { useRef, useEffect, useMemo } from 'react'
-import { Canvas } from '@react-three/fiber'
+import { useRef, useEffect, useMemo, lazy, Suspense } from 'react'
 import gsap from 'gsap'
-import { Scene } from './Scene'
 import { SlideContent } from './SlideContent'
 import { Nav } from './Nav'
 import { SlideCounter } from './SlideCounter'
@@ -22,9 +20,60 @@ import { ProyectosSlide } from './ProyectosSlide'
 import { useSlider } from '../hooks/useSlider'
 import { useMouse } from '../hooks/useMouse'
 import { useIsMobile } from '../hooks/useIsMobile'
+import { useInView } from '../hooks/useInView'
+import { useSeo } from '../hooks/useSeo'
+import { ROUTE_SEO } from '../data/site'
 import { slides } from '../data/slides'
 
+const ThreeBackground = lazy(() => import('./ThreeBackground'))
+
+/**
+ * Una sección del layout mobile. Sólo pasa `active` cuando está (cerca de)
+ * la ventana, así las animaciones infinitas, los iframes y la decodificación
+ * de imágenes de las 8 secciones no corren todas a la vez.
+ */
+function MobileSection({
+  slide, index, noiseStyle, initiallyActive,
+}: {
+  slide: (typeof slides)[number]
+  index: number
+  noiseStyle: React.CSSProperties
+  initiallyActive: boolean
+}) {
+  const [ref, active] = useInView<HTMLElement>('25% 0px 25% 0px', initiallyActive)
+
+  return (
+    <section
+      ref={ref}
+      id={`mobile-section-${index}`}
+      style={{
+        position: 'relative',
+        minHeight: '100svh',
+        background: slide.bgGradient,
+      }}
+    >
+      <div style={noiseStyle} />
+
+      {slide.label === 'Galería'
+        ? <GallerySlide    active={active} />
+        : slide.label === 'Servicios'
+          ? <ServiciosSlide  active={active} />
+          : slide.label === 'Contacto'
+            ? <ContactoSlide active={active} />
+            : slide.label === 'Sobre Mí'
+              ? <NosotrosSlide active={active} />
+              : slide.label === 'Proyectos'
+                ? <ProyectosSlide active={active} />
+                : slide.label === 'Comunidad'
+                  ? <ComunidadSlide active={active} />
+                  : <SlideContent  slide={slide} active={active} index={index} />
+      }
+    </section>
+  )
+}
+
 export function Slider() {
+  useSeo(ROUTE_SEO.home)
   const { current, direction, total, goTo, next, prev } = useSlider()
   const isMobile = useIsMobile()
   const mouse = useMouse(isMobile ? 0 : 0.06)
@@ -81,41 +130,23 @@ export function Slider() {
         <Nav onNavigate={scrollToSection} />
 
         {slides.map((slide, i) => (
-          <section
+          <MobileSection
             key={slide.id}
-            id={`mobile-section-${i}`}
-            style={{
-              position: 'relative',
-              minHeight: '100svh',
-              background: slide.bgGradient,
-            }}
-          >
-            <div style={noiseStyle} />
-
-            {slide.label === 'Galería'
-              ? <GallerySlide    active={true} />
-              : slide.label === 'Servicios'
-                ? <ServiciosSlide  active={true} />
-                : slide.label === 'Contacto'
-                  ? <ContactoSlide active={true} />
-                  : slide.label === 'Sobre Mí'
-                    ? <NosotrosSlide active={true} />
-                    : slide.label === 'Proyectos'
-                      ? <ProyectosSlide active={true} />
-                      : slide.label === 'Comunidad'
-                        ? <ComunidadSlide active={true} />
-                        : <SlideContent  slide={slide} active={true} index={i} />
-            }
-          </section>
+            slide={slide}
+            index={i}
+            noiseStyle={noiseStyle}
+            /* El hero anima desde el frame cero, sin esperar al observer */
+            initiallyActive={i === 0}
+          />
         ))}
 
         {/* Footer mobile */}
         <footer style={{
           padding: '20px 0',
           textAlign: 'center',
-          background: 'rgba(0,0,0,0.4)',
-          backdropFilter: 'blur(8px)',
-          WebkitBackdropFilter: 'blur(8px)',
+          // Sin backdrop-filter: detrás sólo hay gradiente, y desenfocar un
+          // gradiente suave da el mismo gradiente — capa de compositing gratis.
+          background: 'rgba(0,0,0,0.55)',
         }}>
           <a
             href="https://www.alfredoditullio.com"
@@ -171,15 +202,10 @@ export function Slider() {
       <div className="absolute inset-0 z-[2] pointer-events-none"><FluidCanvas /></div>
 
       <div className="absolute inset-0 z-[3]">
-        <Canvas
-          camera={{ position: [0, 0, 5], fov: 45 }}
-          dpr={1}
-          gl={{ antialias: false, alpha: true, premultipliedAlpha: false, powerPreference: 'default' }}
-          style={{ background: 'transparent' }}
-          onCreated={({ gl }) => { gl.setClearColor(0x000000, 0) }}
-        >
-          <Scene currentSlide={current} direction={direction} mouse={mouse} />
-        </Canvas>
+        {/* Chunk aparte: no se descarga en el layout mobile */}
+        <Suspense fallback={null}>
+          <ThreeBackground currentSlide={current} direction={direction} mouse={mouse} />
+        </Suspense>
       </div>
 
       <HeartParticles active={current === 0} />

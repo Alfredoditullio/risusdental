@@ -249,7 +249,7 @@ export function ComunidadSlide({ active }: Props) {
 
           {/* Rodrigo apuntando a las cards */}
           <img
-            src="/rodrigo_comunidad_nobg.png"
+            src="/rodrigo_comunidad_nobg.webp"
             alt="Rodrigo"
             style={{
               position: 'absolute',

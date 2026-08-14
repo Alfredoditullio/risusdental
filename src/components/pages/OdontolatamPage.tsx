@@ -1,5 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import { useNormalPage } from '../../hooks/useNormalPage'
+import { useSeo } from '../../hooks/useSeo'
+import { ROUTE_SEO } from '../../data/site'
 
 const EXTERNAL_URL = '#'
 
@@ -15,9 +17,10 @@ const PILLARS = [
 
 const COUNTRIES = ['Argentina', 'Uruguay', 'Chile', 'Brasil', 'Colombia', 'México', 'Perú', 'Paraguay', 'Bolivia', 'Venezuela']
 
-export function OdontolatamPage() {
+export default function OdontolatamPage() {
   const navigate = useNavigate()
   useNormalPage()
+  useSeo(ROUTE_SEO.odontolatam)
 
   return (
     <div className="normal-page" style={{ fontFamily: 'inherit', background: BG, minHeight: '100svh', color: 'white', position: 'relative' }}>

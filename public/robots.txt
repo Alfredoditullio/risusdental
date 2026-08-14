@@ -1,0 +1,31 @@
+User-agent: *
+Allow: /
+
+# Crawlers de motores generativos — permitidos explícitamente para que el
+# consultorio pueda ser citado en respuestas de IA (GEO).
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# TODO: actualizar el dominio cuando esté el definitivo
+Sitemap: https://risusdental.com.ar/sitemap.xml

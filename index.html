@@ -1,17 +1,167 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-AR">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Risus Dental - El consultorio dental más inclusivo de Buenos Aires. Odontología general, estética y ortodoncia." />
-    <title>Risus Dental | Buenos Aires</title>
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+
+    <!-- TODO: reemplazar el dominio por el real (ver src/data/site.ts) -->
+    <link rel="canonical" href="https://risusdental.com.ar/" />
+
+    <title>Risus Dental | Odontología en Recoleta, Buenos Aires</title>
+    <meta
+      name="description"
+      content="Consultorio odontológico en Paraguay 2475, Recoleta (CABA). Odontología general, estética dental, ortodoncia y alineadores invisibles para niños, adolescentes y adultos. Atención inclusiva y libre de juicios. Lun a Vie de 9 a 21 hs."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="author" content="Rodrigo Melo — Risus Dental" />
+    <meta name="theme-color" content="#EC3B79" />
+    <meta name="geo.region" content="AR-C" />
+    <meta name="geo.placename" content="Recoleta, Ciudad Autónoma de Buenos Aires" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Risus Dental" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:url" content="https://risusdental.com.ar/" />
+    <meta property="og:title" content="Risus Dental | Odontología en Recoleta, Buenos Aires" />
+    <meta
+      property="og:description"
+      content="Odontología general, estética y ortodoncia en Paraguay 2475, Recoleta. Atención inclusiva para niños, adolescentes y adultos."
+    />
+    <meta property="og:image" content="https://risusdental.com.ar/rodrigo_editorial.webp" />
+    <meta property="og:image:alt" content="Rodrigo Melo, odontólogo de Risus Dental" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Risus Dental | Odontología en Recoleta, Buenos Aires" />
+    <meta
+      name="twitter:description"
+      content="Odontología general, estética y ortodoncia en Paraguay 2475, Recoleta. Atención inclusiva para niños, adolescentes y adultos."
+    />
+    <meta name="twitter:image" content="https://risusdental.com.ar/rodrigo_editorial.webp" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!--
+      Datos estructurados. Es lo que los motores generativos (ChatGPT,
+      Perplexity, AI Overviews) leen y citan textualmente.
+      `telephone` se agrega cuando esté el número real — no publicamos placeholders.
+    -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Dentist",
+            "@id": "https://risusdental.com.ar/#consultorio",
+            "name": "Risus Dental",
+            "description": "Consultorio odontológico en Recoleta, Buenos Aires. Odontología general, estética dental, ortodoncia y alineadores invisibles, con atención inclusiva para niños, adolescentes y adultos.",
+            "url": "https://risusdental.com.ar/",
+            "image": "https://risusdental.com.ar/rodrigo_editorial.webp",
+            "priceRange": "$$",
+            "currenciesAccepted": "ARS",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Paraguay 2475",
+              "addressLocality": "Recoleta, Ciudad Autónoma de Buenos Aires",
+              "addressRegion": "CABA",
+              "addressCountry": "AR"
+            },
+            "openingHoursSpecification": [
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+                "opens": "09:00",
+                "closes": "21:00"
+              }
+            ],
+            "sameAs": [
+              "https://instagram.com/risus.dental",
+              "https://tiktok.com/@risus.dental"
+            ],
+            "medicalSpecialty": "Dentistry",
+            "areaServed": {
+              "@type": "City",
+              "name": "Ciudad Autónoma de Buenos Aires"
+            },
+            "availableService": [
+              { "@type": "MedicalProcedure", "name": "Odontología general" },
+              { "@type": "MedicalProcedure", "name": "Estética dental" },
+              { "@type": "MedicalProcedure", "name": "Ortodoncia" },
+              { "@type": "MedicalProcedure", "name": "Alineadores invisibles" },
+              { "@type": "MedicalProcedure", "name": "Blanqueamiento dental" },
+              { "@type": "MedicalProcedure", "name": "Diseño de sonrisa" }
+            ]
+          },
+          {
+            "@type": "Person",
+            "@id": "https://risusdental.com.ar/#rodrigo",
+            "name": "Rodrigo Melo",
+            "jobTitle": "Odontólogo",
+            "worksFor": { "@id": "https://risusdental.com.ar/#consultorio" },
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "Universidad de Buenos Aires"
+            },
+            "image": "https://risusdental.com.ar/rodrigo_editorial.webp",
+            "sameAs": ["https://instagram.com/risus.dental"]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://risusdental.com.ar/#website",
+            "url": "https://risusdental.com.ar/",
+            "name": "Risus Dental",
+            "inLanguage": "es-AR",
+            "publisher": { "@id": "https://risusdental.com.ar/#consultorio" }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+
+    <!--
+      Contenido equivalente para clientes sin JavaScript. Los crawlers de
+      motores generativos (GPTBot, ClaudeBot, PerplexityBot) no ejecutan JS:
+      sin esto la página les llega vacía.
+    -->
+    <noscript>
+      <h1>Risus Dental — Odontología en Recoleta, Buenos Aires</h1>
+      <p>
+        Consultorio odontológico de Rodrigo Melo en Paraguay 2475, Recoleta,
+        Ciudad Autónoma de Buenos Aires. Atención de lunes a viernes de 9 a 21 hs.
+      </p>
+      <h2>Servicios</h2>
+      <ul>
+        <li>Odontología general</li>
+        <li>Estética dental y diseño de sonrisa</li>
+        <li>Ortodoncia y brackets de autoligado</li>
+        <li>Alineadores invisibles (Go Smile)</li>
+        <li>Blanqueamiento dental</li>
+      </ul>
+      <p>
+        Atendemos niños, adolescentes y adultos, en un espacio inclusivo y libre
+        de juicios.
+      </p>
+      <h2>Proyectos</h2>
+      <ul>
+        <li><a href="/proyectos/go-smile">Go Smile — alineadores invisibles</a></li>
+        <li><a href="/proyectos/candy-melo">Candy Melo — golosinas con criterio odontológico</a></li>
+        <li><a href="/proyectos/odontolatam">Odontolatam — comunidad de odontólogos de Latinoamérica</a></li>
+      </ul>
+      <p>
+        <a href="https://instagram.com/risus.dental">Instagram</a> ·
+        <a href="https://maps.google.com/maps?q=Paraguay+2475,+Buenos+Aires,+Argentina">Cómo llegar</a>
+      </p>
+    </noscript>
+
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

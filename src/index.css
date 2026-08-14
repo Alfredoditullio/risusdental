@@ -18,12 +18,12 @@ body,
   font-family: 'Space Grotesk', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  cursor: none;
 }
 
-/* Hide default cursor everywhere — replaced by BubbleCursor */
-*, *::before, *::after {
-  cursor: none !important;
+/* Hide default cursor — sólo donde hay puntero fino y BubbleCursor lo reemplaza */
+@media (hover: hover) and (pointer: fine) {
+  html, body, #root { cursor: none; }
+  *, *::before, *::after { cursor: none !important; }
 }
 
 ::selection {
@@ -33,6 +33,21 @@ body,
 
 ::-webkit-scrollbar {
   display: none;
+}
+
+/**
+ * Respeta la preferencia de sistema "reducir movimiento".
+ * No apaga el sitio: neutraliza las animaciones infinitas y acorta las
+ * transiciones, que es lo que dispara mareo/fatiga (y lo que más GPU come
+ * en equipos lentos). El contenido y el layout quedan intactos.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Floating animation for bubbles */

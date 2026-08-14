@@ -1,5 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import { useNormalPage } from '../../hooks/useNormalPage'
+import { useSeo } from '../../hooks/useSeo'
+import { ROUTE_SEO } from '../../data/site'
 
 const EXTERNAL_URL = '#'
 
@@ -22,9 +24,10 @@ const FEATURES = [
   'Sin el discomfort de los brackets tradicionales',
 ]
 
-export function GoSmilePage() {
+export default function GoSmilePage() {
   const navigate = useNavigate()
   useNormalPage()
+  useSeo(ROUTE_SEO.goSmile)
 
   return (
     <div className="normal-page" style={{ fontFamily: 'inherit', background: BG, minHeight: '100svh', color: 'white', position: 'relative' }}>
@@ -60,7 +63,7 @@ export function GoSmilePage() {
       {/* ── HERO ── */}
       <div style={{ position: 'relative', zIndex: 1, minHeight: '100svh', display: 'flex', alignItems: 'center', overflow: 'hidden' }}>
         {/* Imagen oscurecida detrás */}
-        <img src="/ALINEADORES-INVISIBLES.jpg" alt="" style={{
+        <img src="/alineadores.webp" alt="" style={{
           position: 'absolute', inset: 0, width: '100%', height: '100%',
           objectFit: 'cover', objectPosition: 'center',
           filter: 'brightness(0.18) saturate(0.8)',
@@ -133,7 +136,7 @@ export function GoSmilePage() {
               }
             `}</style>
             <div className="gs-img-col" style={{ borderRadius: 22, overflow: 'hidden', boxShadow: '0 32px 80px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.08)', position: 'relative' }}>
-              <img src="/ALINEADORES-INVISIBLES.jpg" alt="Go Smile" style={{ width: '100%', height: 'auto', display: 'block' }} />
+              <img src="/alineadores.webp" alt="Go Smile" style={{ width: '100%', height: 'auto', display: 'block' }} />
               <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(30,142,208,0.2) 0%, transparent 60%)' }} />
             </div>
 

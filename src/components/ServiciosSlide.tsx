@@ -1,5 +1,7 @@
 import { useRef, useEffect, useState, useCallback } from 'react'
 import gsap from 'gsap'
+import { createPortal } from 'react-dom'
+import { motion, AnimatePresence } from 'framer-motion'
 import { WHATSAPP_URL } from '../data/slides'
 import { useIsMobile } from '../hooks/useIsMobile'
 
@@ -37,6 +39,7 @@ const MAX_OFF  = (SERVICES.length - VISIBLE) * STEP
 
 // ── Mobile services component — no internal scroll ────────────────────────────
 function MobileServiciosSlide({ active }: { active: boolean }) {
+  const [open, setOpen] = useState<number | null>(null)
   const containerRef = useRef<HTMLDivElement>(null)
   const entryTl = useRef<gsap.core.Timeline | null>(null)
 
@@ -81,18 +84,19 @@ function MobileServiciosSlide({ active }: { active: boolean }) {
         {/* Cards — flex:1 so they fill the remaining space equally, no scroll */}
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 6, overflow: 'hidden', minHeight: 0 }}>
           {SERVICES.map((svc, i) => (
-            <a
+            <button
               key={i}
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+              type="button"
+              onClick={() => setOpen(i)}
+              aria-haspopup="dialog"
               style={{
                 flex: 1,
                 display: 'flex', alignItems: 'stretch',
                 borderRadius: 10, overflow: 'hidden',
                 border: '1px solid rgba(255,255,255,0.1)',
-                textDecoration: 'none',
-                minHeight: 0,
+                background: 'none', padding: 0, textAlign: 'left',
+                fontFamily: 'inherit', cursor: 'pointer',
+                minHeight: 0, width: '100%',
               }}
             >
               {/* Foto real + tinte */}
@@ -111,14 +115,98 @@ function MobileServiciosSlide({ active }: { active: boolean }) {
                   <p style={{ fontFamily: 'inherit', fontSize: 'clamp(13px,3.8vw,16px)', fontWeight: 800, color: '#fff', margin: 0, lineHeight: 1.15, overflowWrap: 'anywhere' }}>{svc.name}</p>
                   <p style={{ fontFamily: 'inherit', fontSize: '11px', color: 'rgba(255,255,255,0.6)', margin: '3px 0 0', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{svc.tagline}</p>
                 </div>
-                <svg width="13" height="13" viewBox="0 0 14 14" fill="none" style={{ flexShrink: 0, color: svc.color }}>
-                  <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
-                </svg>
+                <span aria-hidden="true" style={{
+                  flexShrink: 0, width: 26, height: 26, borderRadius: '50%',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  border: `1px solid ${svc.color}`, color: '#fff', fontSize: 16, lineHeight: 1, fontWeight: 400,
+                }}>+</span>
               </div>
-            </a>
+            </button>
           ))}
         </div>
       </div>
+
+      {createPortal(
+        <AnimatePresence>
+          {open !== null && <ServiceSheet key="sheet" svc={SERVICES[open]} onClose={() => setOpen(null)} />}
+        </AnimatePresence>,
+        document.body,
+      )}
+    </div>
+  )
+}
+
+/** Hoja inferior con el detalle del tratamiento (mobile). Se cierra tocando
+ *  afuera, con la X o arrastrando hacia abajo. */
+function ServiceSheet({ svc, onClose }: { svc: typeof SERVICES[number]; onClose: () => void }) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [onClose])
+
+  return (
+    <div style={{ position: 'fixed', inset: 0, zIndex: 500 }} role="dialog" aria-modal="true" aria-label={svc.name}>
+      <motion.div
+        initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+        transition={{ duration: 0.25 }}
+        onClick={onClose}
+        style={{ position: 'absolute', inset: 0, background: 'rgba(8,3,20,0.6)', touchAction: 'none' }}
+      />
+      <motion.div
+        initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }}
+        transition={{ type: 'spring', stiffness: 320, damping: 34 }}
+        drag="y"
+        dragConstraints={{ top: 0, bottom: 0 }}
+        dragElastic={{ top: 0, bottom: 0.6 }}
+        onDragEnd={(_, info) => { if (info.offset.y > 90 || info.velocity.y > 500) onClose() }}
+        style={{
+          position: 'absolute', left: 0, right: 0, bottom: 0,
+          maxHeight: '88svh', overflow: 'hidden',
+          borderRadius: '22px 22px 0 0',
+          background: 'linear-gradient(180deg,#1c0c2e 0%,#0e0618 100%)',
+          boxShadow: '0 -20px 60px rgba(0,0,0,0.5)',
+          display: 'flex', flexDirection: 'column',
+          paddingBottom: 'max(20px, env(safe-area-inset-bottom))',
+        }}
+      >
+        {/* Foto */}
+        <div style={{ position: 'relative', height: 'min(34svh, 260px)', flexShrink: 0 }}>
+          <img src={full(svc.img)} alt={svc.name} draggable={false}
+            style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', pointerEvents: 'none' }} />
+          <div style={{ position: 'absolute', inset: 0, background: `linear-gradient(180deg, rgba(0,0,0,0.25) 0%, transparent 35%, #1c0c2e 100%), ${svc.gradient}`, opacity: 0.55, mixBlendMode: 'multiply' }} />
+          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, transparent 55%, #1c0c2e 100%)' }} />
+          {/* agarre */}
+          <span aria-hidden="true" style={{ position: 'absolute', top: 8, left: '50%', transform: 'translateX(-50%)', width: 40, height: 4, borderRadius: 4, background: 'rgba(255,255,255,0.7)' }} />
+          <button type="button" aria-label="Cerrar" onClick={onClose} style={{
+            position: 'absolute', top: 14, right: 14, width: 36, height: 36, borderRadius: '50%',
+            border: 'none', background: 'rgba(0,0,0,0.5)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center',
+          }}>
+            <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M1 1l12 12M13 1L1 13" stroke="white" strokeWidth="2" strokeLinecap="round" /></svg>
+          </button>
+        </div>
+
+        {/* Texto */}
+        <div style={{ padding: '4px 22px 0', display: 'flex', flexDirection: 'column', gap: 12, overflowY: 'auto' }}>
+          <span style={{ fontSize: 10, fontWeight: 800, letterSpacing: '0.3em', color: svc.color === '#9B59B6' || svc.color === '#6C5CE7' ? '#c9a5ff' : svc.color, textTransform: 'uppercase' }}>
+            {svc.num} · Tratamiento
+          </span>
+          <h3 style={{ fontSize: 'clamp(1.7rem, 8.5vw, 2.2rem)', fontWeight: 900, color: '#fff', letterSpacing: '-0.03em', lineHeight: 1, margin: 0, overflowWrap: 'anywhere' }}>
+            {svc.name}
+          </h3>
+          <p style={{ fontSize: 15, lineHeight: 1.65, color: 'rgba(255,255,255,0.82)', margin: 0 }}>{svc.desc}</p>
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" style={{
+            marginTop: 6, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10,
+            borderRadius: 999, padding: '15px 20px', textDecoration: 'none',
+            background: '#EC3B79', color: '#fff', fontWeight: 800, fontSize: 13, letterSpacing: '0.16em',
+            boxShadow: '0 10px 30px rgba(236,59,121,0.4)',
+          }}>
+            PEDIR TURNO POR WHATSAPP
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          </a>
+          <p style={{ textAlign: 'center', fontSize: 12, color: 'rgba(255,255,255,0.5)', margin: 0 }}>Consulta sin cargo</p>
+        </div>
+      </motion.div>
     </div>
   )
 }

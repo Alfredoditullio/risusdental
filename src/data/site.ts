@@ -67,7 +67,6 @@ export const ROUTE_SEO: Record<string, RouteSeo> = {
       <ul>
         <li><a href="/proyectos/go-smile">Go Smile — alineadores invisibles</a></li>
         <li><a href="/proyectos/candy-melo">Candy Melo — golosinas con criterio odontológico</a></li>
-        <li><a href="/proyectos/odontolatam">Odontolatam — comunidad de odontólogos de Latinoamérica</a></li>
       </ul>
       <h2>El muro del amor — reseñas de pacientes</h2>
       <p>5,0 estrellas sobre 238 reseñas en Google.</p>
@@ -107,23 +106,6 @@ export const ROUTE_SEO: Record<string, RouteSeo> = {
         <li>Respaldo profesional — detrás de cada producto y recomendación está el criterio de un odontólogo especializado.</li>
         <li>Un universo creativo — una marca visual y emocional que refleja la personalidad auténtica de Rodrigo.</li>
         <li>Comunidad con valores — una audiencia que comparte disfrute, autocuidado y una sonrisa que cuenta su historia.</li>
-      </ul>
-      <p><a href="/">Volver a Risus Dental</a></p>`,
-  },
-  odontolatam: {
-    path: '/proyectos/odontolatam',
-    title: 'Odontolatam — Comunidad de odontólogos de Latinoamérica | Risus Dental',
-    description:
-      'Odontolatam: comunidad latinoamericana de odontólogos. Cursos, webinars, contenido clínico actualizado e intercambio de casos entre colegas de Argentina, Chile, Uruguay, Brasil, Colombia y México, en castellano.',
-    noscript: `
-      <h1>Odontolatam — Comunidad de odontólogos de Latinoamérica</h1>
-      <p>Comunidad latinoamericana pensada por y para odontólogos, que crece con cada colega que se suma. Rodrigo Melo participa como cofundador.</p>
-      <h2>Pilares</h2>
-      <ul>
-        <li>Formación continua — cursos, webinars y contenido clínico actualizado para odontólogos de todos los niveles y especialidades de la región.</li>
-        <li>Casos clínicos reales — intercambio de casos entre colegas de toda Latinoamérica.</li>
-        <li>Red profesional — odontólogos, especialistas y referentes de Argentina, Chile, Uruguay, Brasil, Colombia, México y más.</li>
-        <li>Contenido en español — con enfoque latinoamericano y perspectiva regional de la salud bucal.</li>
       </ul>
       <p><a href="/">Volver a Risus Dental</a></p>`,
   },

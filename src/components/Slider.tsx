@@ -126,7 +126,11 @@ export function Slider() {
     }
 
     return (
-      <div style={{ overflowY: 'scroll', height: '100svh', WebkitOverflowScrolling: 'touch' }}>
+      <div style={{
+        overflowY: 'scroll', overflowX: 'hidden', height: '100svh', WebkitOverflowScrolling: 'touch',
+        // Sin "rebote" horizontal en iOS (se veía el fondo negro al arrastrar a los costados)
+        overscrollBehaviorX: 'none', touchAction: 'pan-y pinch-zoom',
+      }}>
         <Nav onNavigate={scrollToSection} />
 
         {slides.map((slide, i) => (

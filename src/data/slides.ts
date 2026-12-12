@@ -79,7 +79,7 @@ export const slides: SlideData[] = [
     label: 'Proyectos',
     headlineTop: 'MIS',
     headlineBottom: 'PROYECTOS',
-    subtitle: 'Marcas y comunidades que nacieron de la misma vocación.',
+    subtitle: 'Cosas en las que estoy trabajando.',
     accentColor: '#6DD5FA',
     bgGradient:
       'linear-gradient(135deg, #0f2a4a 0%, #1E8ED0 25%, #6DD5FA 50%, #9B59B6 75%, #EC3B79 100%)',

@@ -1,11 +1,10 @@
 import { lazy, Suspense } from 'react'
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
 import { Slider } from './components/Slider'
 
 // Las páginas de proyectos son rutas secundarias: no bloquean el home
 const GoSmilePage     = lazy(() => import('./components/pages/GoSmilePage'))
 const CandyMeloPage   = lazy(() => import('./components/pages/CandyMeloPage'))
-const OdontolatamPage = lazy(() => import('./components/pages/OdontolatamPage'))
 
 export default function App() {
   return (
@@ -21,7 +20,8 @@ export default function App() {
         />
         <Route path="/proyectos/go-smile"    element={<GoSmilePage />} />
         <Route path="/proyectos/candy-melo"  element={<CandyMeloPage />} />
-        <Route path="/proyectos/odontolatam" element={<OdontolatamPage />} />
+        {/* Odontolatam se sacó del sitio: el link viejo vuelve al home */}
+        <Route path="/proyectos/odontolatam" element={<Navigate to="/" replace />} />
       </Routes>
     </Suspense>
   )

@@ -1,6 +1,6 @@
 /**
  * ProyectosSlide — Rodrigo's personal projects:
- * Go Smile · Candy Melo · Odontolatam
+ * Go Smile · Candy Melo (en desarrollo)
  */
 import { useNavigate } from 'react-router-dom'
 import { useIsMobile } from '../hooks/useIsMobile'
@@ -28,16 +28,6 @@ const PROJECTS = [
     emoji: '✿',
     url: '/proyectos/candy-melo',
   },
-  {
-    name: 'Odontolatam',
-    tagline: 'Comunidad odontológica',
-    description:
-      'Red latinoamericana de odontólogos. Contenido clínico, casos, formación continua y una comunidad que comparte la pasión por la salud bucal en toda la región.',
-    accent: '#9B59B6',
-    accentDark: '#6c3483',
-    emoji: '◈',
-    url: '/proyectos/odontolatam',
-  },
 ]
 
 export function ProyectosSlide({ active }: Props) {
@@ -50,8 +40,9 @@ export function ProyectosSlide({ active }: Props) {
       <div style={{
         position: 'absolute', inset: 0,
         display: 'flex', flexDirection: 'column',
+        justifyContent: 'center',
         padding: '72px 16px 24px',
-        gap: 10,
+        gap: 14,
         boxSizing: 'border-box',
       }}>
         {/* Header compacto */}
@@ -70,15 +61,18 @@ export function ProyectosSlide({ active }: Props) {
           }}>
             MIS PROYECTOS
           </h2>
+          <p style={{ fontFamily: 'inherit', fontSize: 13, color: 'rgba(255,255,255,0.7)', margin: '8px 0 0', lineHeight: 1.4 }}>
+            Cosas en las que estoy trabajando.
+          </p>
         </div>
 
-        {/* Cards — flex:1 dividido en 3 */}
+        {/* Cards — alto según contenido (son pocas: no estirarlas) */}
         {PROJECTS.map((p) => (
           <div
             key={p.name}
             onClick={() => navigate(p.url)}
             style={{
-              flex: 1,
+              flex: '0 0 auto',
               borderRadius: 16,
               overflow: 'hidden',
               border: '1px solid rgba(255,255,255,0.1)',
@@ -115,25 +109,21 @@ export function ProyectosSlide({ active }: Props) {
             {/* Body */}
             <div style={{
               flex: 1, background: 'rgba(10,6,30,0.92)',
-              padding: '10px 14px 12px',
+              padding: '14px 16px 16px',
               display: 'flex', flexDirection: 'column', justifyContent: 'space-between',
               minHeight: 0,
             }}>
               <p style={{
-                fontFamily: 'inherit', fontSize: '0.75rem', lineHeight: 1.5,
-                color: 'rgba(255,255,255,0.70)', margin: 0,
-                overflow: 'hidden',
-                display: '-webkit-box',
-                WebkitLineClamp: 3,
-                WebkitBoxOrient: 'vertical',
-              } as React.CSSProperties}>
+                fontFamily: 'inherit', fontSize: '0.85rem', lineHeight: 1.55,
+                color: 'rgba(255,255,255,0.78)', margin: 0,
+              }}>
                 {p.description}
               </p>
               <span style={{
                 display: 'inline-flex', alignItems: 'center', gap: 5,
                 fontFamily: 'inherit', fontSize: '9px', fontWeight: 800,
                 letterSpacing: '0.16em', textTransform: 'uppercase',
-                color: p.accent, marginTop: 8, flexShrink: 0,
+                color: p.accent, marginTop: 14, flexShrink: 0,
               }}>
                 CONOCER MÁS
                 <svg width="9" height="9" viewBox="0 0 11 11" fill="none">
@@ -181,10 +171,10 @@ export function ProyectosSlide({ active }: Props) {
           MIS PROYECTOS
         </h2>
         <p style={{
-          fontFamily: 'inherit', fontSize: 'clamp(0.78rem, 1vw, 0.9rem)',
-          color: 'rgba(255,255,255,0.4)', margin: 0, lineHeight: 1.5,
+          fontFamily: 'inherit', fontSize: 'clamp(0.9rem, 1.15vw, 1.05rem)',
+          color: 'rgba(255,255,255,0.85)', margin: 0, lineHeight: 1.5,
         }}>
-          Marcas y comunidades que nacieron de la misma vocación.
+          Cosas en las que estoy trabajando.
         </p>
       </div>
 
@@ -197,7 +187,7 @@ export function ProyectosSlide({ active }: Props) {
         display: 'flex',
         gap: 'clamp(16px,2vw,28px)',
         pointerEvents: 'auto',
-        width: 'clamp(640px, 80vw, 1040px)',
+        width: 'clamp(560px, 62vw, 820px)',
       }}>
         {PROJECTS.map((p, i) => (
           <div

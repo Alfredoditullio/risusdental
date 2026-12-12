@@ -18,6 +18,7 @@ const NAV_LINKS = [
 export function Nav({ onNavigate }: NavProps) {
   // Debajo de 1280px los 6 links + CTA no entran en una línea → hamburguesa
   const compact = useIsMobile(1280)
+  const phone = useIsMobile()
   const [open, setOpen] = useState(false)
 
   // Cierra el menú si rotamos a desktop
@@ -39,9 +40,14 @@ export function Nav({ onNavigate }: NavProps) {
   return (
     <>
       <nav
-        className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-5 md:px-12 md:py-6"
-        style={{ background: 'linear-gradient(to bottom, rgba(0,0,0,0.38) 0%, transparent 100%)' }}
+        className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-5 md:px-12 md:py-6${phone ? ' nav-gloss' : ''}`}
+        style={{
+          ...(phone ? null : { background: 'linear-gradient(to bottom, rgba(0,0,0,0.38) 0%, transparent 100%)' }),
+          // Con el menú abierto la barra queda sobre el overlay (z 200) para que la X sea tocable
+          ...(open ? { zIndex: 210 } : null),
+        }}
       >
+        {phone && <span className="nav-gloss-sheen" aria-hidden="true" />}
         {/* Logo */}
         <button
           onClick={() => handleNavigate(0)}

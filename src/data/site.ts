@@ -23,10 +23,12 @@ export const BUSINESS = {
   /** Lun–Vie 9–21 hs */
   opens: '09:00',
   closes: '21:00',
-  instagram: 'https://instagram.com/risus.dental',
-  tiktok: 'https://tiktok.com/@risus.dental',
-  // TODO: `telephone` cuando esté el número real. Preferimos omitirlo antes
-  // que publicar un placeholder en datos estructurados.
+  instagram: 'https://www.instagram.com/risusdental/',
+  tiktok: 'https://www.tiktok.com/@risusdental',
+  /** Teléfono publicado en el perfil de Google */
+  telephone: '+54 11 2395-3349',
+  /** Link de WhatsApp Business de la bio de Instagram */
+  whatsapp: 'https://wa.me/message/3VPWLGCJWYW5O1',
 } as const
 
 export interface RouteSeo {
@@ -67,7 +69,11 @@ export const ROUTE_SEO: Record<string, RouteSeo> = {
         <li><a href="/proyectos/candy-melo">Candy Melo — golosinas con criterio odontológico</a></li>
         <li><a href="/proyectos/odontolatam">Odontolatam — comunidad de odontólogos de Latinoamérica</a></li>
       </ul>
-      <p><a href="https://instagram.com/risus.dental">Instagram</a> · <a href="https://maps.google.com/maps?q=Paraguay+2475,+Buenos+Aires,+Argentina">Cómo llegar</a></p>`,
+      <h2>El muro del amor — reseñas de pacientes</h2>
+      <p>5,0 estrellas sobre 238 reseñas en Google.</p>
+      <blockquote>“Ojalá todos los profesionales fueran una parte de lo que es Rodri. El amor por lo que hace y la creatividad de su espacio hacen que la visita al dentista sea una experiencia súper agradable desde el momento que cruzas la puerta.” — Victoria A.</blockquote>
+      <blockquote>“Toda la atención es espectacular desde el primer mensaje solicitando información. Ani explica todo con claridad y paciencia.” — Carolina T.</blockquote>
+      <p>Teléfono: +54 11 2395-3349 · <a href="https://wa.me/message/3VPWLGCJWYW5O1">WhatsApp</a> · <a href="https://www.instagram.com/risusdental/">Instagram</a> · <a href="https://www.tiktok.com/@risusdental">TikTok</a> · <a href="https://maps.google.com/maps?q=Paraguay+2475,+Buenos+Aires,+Argentina">Cómo llegar</a></p>`,
   },
   goSmile: {
     path: '/proyectos/go-smile',

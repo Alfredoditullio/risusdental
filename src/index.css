@@ -20,11 +20,7 @@ body,
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Hide default cursor — sólo donde hay puntero fino y BubbleCursor lo reemplaza */
-@media (hover: hover) and (pointer: fine) {
-  html, body, #root { cursor: none; }
-  *, *::before, *::after { cursor: none !important; }
-}
+/* Cursor: flecha nativa + corazón que la acompaña (HeartCursor.tsx) */
 
 ::selection {
   background: #EC3B79;

@@ -15,7 +15,7 @@ interface SocialItem {
 const SOCIALS: SocialItem[] = [
   {
     label: 'Instagram',
-    href: 'https://instagram.com/risus.dental',
+    href: 'https://www.instagram.com/risusdental/',
     from: '#f09433', to: '#cc2366',
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -27,7 +27,7 @@ const SOCIALS: SocialItem[] = [
   },
   {
     label: 'TikTok',
-    href: 'https://tiktok.com/@risus.dental',
+    href: 'https://www.tiktok.com/@risusdental',
     from: '#69C9D0', to: '#EE1D52',
     icon: (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
@@ -37,7 +37,7 @@ const SOCIALS: SocialItem[] = [
   },
   {
     label: 'WhatsApp',
-    href: 'https://wa.me/5491100000000',
+    href: 'https://wa.me/message/3VPWLGCJWYW5O1',
     from: '#25D366', to: '#128C7E',
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">

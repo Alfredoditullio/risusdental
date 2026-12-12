@@ -7,6 +7,10 @@ import gsap from 'gsap'
 import { WHATSAPP_URL } from '../data/slides'
 import { slides } from '../data/slides'
 import { useIsMobile } from '../hooks/useIsMobile'
+import { GOOGLE_RATING, GOOGLE_REVIEW_COUNT } from '../data/reviews'
+
+/** Dato real para el badge bajo la foto (antes: matrícula, que no tenemos). */
+const RATING_LABEL = `★ ${GOOGLE_RATING.toFixed(1).replace('.', ',')} · ${GOOGLE_REVIEW_COUNT} reseñas en Google`
 
 interface Props { active: boolean }
 
@@ -138,7 +142,7 @@ export function NosotrosSlide({ active }: Props) {
             <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
               <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#EC3B79', flexShrink: 0, boxShadow: '0 0 6px #EC3B79' }} />
               <span style={{ fontFamily: 'inherit', fontSize: '11px', fontWeight: 700, color: 'rgba(255,255,255,0.85)', letterSpacing: '0.08em' }}>
-                {slide.matricula}
+                {`★ ${GOOGLE_RATING.toFixed(1).replace('.', ',')} en Google`}
               </span>
             </div>
           </div>
@@ -146,7 +150,7 @@ export function NosotrosSlide({ active }: Props) {
           {/* Right: foto — overflow hidden para no causar scroll horizontal */}
           <div style={{ width: '46%', height: 260, position: 'relative', flexShrink: 0, overflow: 'hidden' }}>
             <img
-              src="/rodrigo_editorial.webp"
+              src="/rodrigo_cutout.webp"
               alt="Rodrigo Melo"
               style={{
                 position: 'absolute', bottom: 0, right: 0,
@@ -252,13 +256,14 @@ export function NosotrosSlide({ active }: Props) {
         <div style={{ position: 'relative', height: '100%' }}>
           <img
             ref={photoRef}
-            src="/rodrigo_editorial.webp"
+            src="/rodrigo_cutout.webp"
             alt="Rodrigo Melo"
             style={{
               position: 'absolute',
               bottom: 0, left: 0,
-              width: '100%', height: '95%',
-              objectFit: 'contain', objectPosition: 'bottom left',
+              // Más grande que la columna: invade el hueco libre a la izquierda
+              // de la bio (que arranca en ~54vw). Tope por alto: 86vh.
+              width: 'min(52vw, 81vh)', height: 'auto', maxWidth: 'none',
               display: 'block',
               filter: 'drop-shadow(20px 0 60px rgba(0,0,0,0.45))',
               pointerEvents: 'none',
@@ -279,7 +284,7 @@ export function NosotrosSlide({ active }: Props) {
           }}>
             <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#EC3B79', display: 'block', boxShadow: '0 0 8px #EC3B79' }}/>
             <span style={{ fontFamily: 'inherit', fontSize: '13px', fontWeight: 700, color: 'white', letterSpacing: '0.08em' }}>
-              {slide.matricula}
+              {RATING_LABEL}
             </span>
           </div>
         </div>

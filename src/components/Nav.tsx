@@ -11,18 +11,19 @@ const NAV_LINKS = [
   { label: 'SERVICIOS', idx: 2 },
   { label: 'GALERÍA',   idx: 3 },
   { label: 'PROYECTOS', idx: 4 },
-  { label: 'COMUNIDAD', idx: 5 },
+  { label: 'MURO DEL AMOR', idx: 5 },
   { label: 'CONTACTO',  idx: 6 },
 ]
 
 export function Nav({ onNavigate }: NavProps) {
-  const isMobile = useIsMobile()
+  // Debajo de 1280px los 6 links + CTA no entran en una línea → hamburguesa
+  const compact = useIsMobile(1280)
   const [open, setOpen] = useState(false)
 
   // Cierra el menú si rotamos a desktop
   useEffect(() => {
-    if (!isMobile) setOpen(false)
-  }, [isMobile])
+    if (!compact) setOpen(false)
+  }, [compact])
 
   // Bloquea scroll del body cuando el menú está abierto
   useEffect(() => {
@@ -53,14 +54,14 @@ export function Nav({ onNavigate }: NavProps) {
         </button>
 
         {/* Desktop links + CTA */}
-        <div className="hidden md:flex items-center gap-8 md:gap-10">
+        <div className="hidden xl:flex items-center" style={{ gap: 'clamp(20px, 2.2vw, 40px)' }}>
           {NAV_LINKS.map(({ label, idx }) => (
             <button
               key={label}
               onClick={() => handleNavigate(idx)}
               className="font-display font-bold"
               style={{
-                fontSize: '0.9rem', letterSpacing: '0.16em',
+                fontSize: 'clamp(0.78rem, 0.8vw, 0.9rem)', letterSpacing: '0.16em', whiteSpace: 'nowrap',
                 color: 'rgba(255,255,255,0.92)',
                 transition: 'color 0.2s',
                 background: 'none', border: 'none', cursor: 'pointer', padding: 0,
@@ -102,7 +103,7 @@ export function Nav({ onNavigate }: NavProps) {
 
         {/* Mobile: botón hamburguesa / X */}
         <button
-          className="md:hidden flex flex-col items-center justify-center w-10 h-10 gap-[6px]"
+          className="xl:hidden flex flex-col items-center justify-center w-10 h-10 gap-[6px]"
           onClick={() => setOpen(v => !v)}
           aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
           style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0, zIndex: 210 }}

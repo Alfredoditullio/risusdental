@@ -104,7 +104,9 @@ export function FluidCanvas() {
 
       for (let i = blobs.length - 1; i >= 0; i--) {
         const b = blobs[i]
-        const t = Math.min(1, (now - b.born) / b.life)
+        // `now` (timestamp del rAF) puede ser anterior a `born` (performance.now()
+        // del mousemove) → t negativo → radio negativo → createRadialGradient tira.
+        const t = Math.max(0, Math.min(1, (now - b.born) / b.life))
         if (t >= 1) { blobs.splice(i, 1); continue }
 
         const ease = t < 0.2

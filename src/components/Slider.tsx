@@ -5,7 +5,7 @@ import { Nav } from './Nav'
 import { SlideCounter } from './SlideCounter'
 import { Bubbles } from './Bubbles'
 import { FluidCanvas } from './FluidCanvas'
-import { BubbleCursor } from './BubbleCursor'
+import { HeartCursor } from './HeartCursor'
 import { ToothVideo } from './ToothVideo'
 import { HeartParticles } from './HeartParticles'
 import { RodrigoPhoto } from './RodrigoPhoto'
@@ -64,7 +64,7 @@ function MobileSection({
               ? <NosotrosSlide active={active} />
               : slide.label === 'Proyectos'
                 ? <ProyectosSlide active={active} />
-                : slide.label === 'Comunidad'
+                : slide.label === 'Muro del amor'
                   ? <ComunidadSlide active={active} />
                   : <SlideContent  slide={slide} active={active} index={index} />
       }
@@ -170,7 +170,7 @@ export function Slider() {
 
   // ── DESKTOP: slider original ──────────────────────────────────────────────
   return (
-    <div className="relative w-full h-full overflow-hidden" style={{ cursor: 'none' }}>
+    <div className="relative w-full h-full overflow-hidden">
       {/* Gradient backgrounds — stacked, crossfaded */}
       <div
         ref={bgRef}
@@ -226,13 +226,13 @@ export function Slider() {
                 ? <NosotrosSlide key={slide.id} active={i === current} />
                 : slide.label === 'Proyectos'
                   ? <ProyectosSlide key={slide.id} active={i === current} />
-                  : slide.label === 'Comunidad'
+                  : slide.label === 'Muro del amor'
                     ? <ComunidadSlide key={slide.id} active={i === current} />
                     : <SlideContent  key={slide.id} slide={slide} active={i === current} index={i} />
       ))}
 
       <Nav onNavigate={(i) => goTo(i)} />
-      <BubbleCursor />
+      <HeartCursor />
 
       {/* Footer desktop — bottom-center, subtle */}
       <a

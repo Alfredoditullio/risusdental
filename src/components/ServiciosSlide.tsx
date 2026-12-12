@@ -6,13 +6,27 @@ import { useIsMobile } from '../hooks/useIsMobile'
 
 interface ServiciosSlideProps { active: boolean }
 
+/** Fotos reales del consultorio (derivados WebP de la galería) */
+const thumb = (id: string) => `/gallery/thumb/${id}.webp`
+const full  = (id: string) => `/gallery/full/${id}.webp`
+
+/**
+ * Tamaño de título que nunca desborda: el mínimo entre el clamp "de diseño"
+ * y lo que entra según la palabra más larga del nombre.
+ * `avail` es una expresión CSS con el ancho disponible.
+ */
+function fitTitle(name: string, avail: string, max: string) {
+  const longest = Math.max(...name.split(/\s+/).map(w => w.length))
+  return `min(${max}, calc((${avail}) / ${(longest * 0.7).toFixed(2)}))`
+}
+
 const SERVICES = [
-  { num:'01', name:'Odontología General', tagline:'Consultas, arreglos y urgencias', color:'#1E8ED0', icon:'⊕', gradient:'linear-gradient(135deg,#1E8ED0 0%,#6DD5FA 100%)', desc:'Atención integral para toda la familia: consultas de rutina, arreglos dentales, urgencias y tratamientos preventivos. El primer paso para una boca sana.' },
-  { num:'02', name:'Blanqueamiento',      tagline:'Dientes luminosos',               color:'#9B59B6', icon:'◈', gradient:'linear-gradient(135deg,#9B59B6 0%,#1E8ED0 100%)', desc:'Tratamientos de blanqueamiento profesional en consultorio y para el hogar. Resultados visibles desde la primera sesión sin comprometer el esmalte dental.' },
-  { num:'03', name:'Ortodoncia',          tagline:'Alineación perfecta',             color:'#EC3B79', icon:'⬡', gradient:'linear-gradient(135deg,#EC3B79 0%,#9B59B6 100%)', desc:'Brackets tradicionales, estéticos y alineadores invisibles. Tratamos maloclusiones en todas sus formas con resultados precisos y duraderos.' },
-  { num:'04', name:'Periodoncia',         tagline:'Salud de encías',                 color:'#00B894', icon:'✿', gradient:'linear-gradient(135deg,#00B894 0%,#1E8ED0 100%)', desc:'Diagnóstico y tratamiento de enfermedades periodontales. Curetaje, cirugía y mantenimiento para una salud gingival óptima.' },
-  { num:'05', name:'Endodoncia',          tagline:'Sin dolor, con cuidado',          color:'#E17055', icon:'❋', gradient:'linear-gradient(135deg,#E17055 0%,#FAB0EA 100%)', desc:'Tratamientos de conducto con tecnología rotatoria y anestesia profunda. Salvamos piezas comprometidas con máxima efectividad.' },
-  { num:'06', name:'Odontopediatría',     tagline:'Para los más chicos',             color:'#6C5CE7', icon:'★', gradient:'linear-gradient(135deg,#6C5CE7 0%,#EC3B79 100%)', desc:'Atención especializada para niños en un ambiente amigable. Sellantes, fluoruros, prevención y educación en salud bucal desde la primera infancia.' },
+  { num:'01', img:'93DA275A-2AA0-45D3-ADEE-AE6549DDED5D', name:'Odontología General', tagline:'Consultas, arreglos y urgencias', color:'#1E8ED0', icon:'⊕', gradient:'linear-gradient(135deg,#1E8ED0 0%,#6DD5FA 100%)', desc:'Atención integral para toda la familia: consultas de rutina, arreglos dentales, urgencias y tratamientos preventivos. El primer paso para una boca sana.' },
+  { num:'02', img:'BEAB26E9-DD3B-45A9-889C-C3D82D2238AE', name:'Blanqueamiento',      tagline:'Dientes luminosos',               color:'#9B59B6', icon:'◈', gradient:'linear-gradient(135deg,#9B59B6 0%,#1E8ED0 100%)', desc:'Tratamientos de blanqueamiento profesional en consultorio y para el hogar. Resultados visibles desde la primera sesión sin comprometer el esmalte dental.' },
+  { num:'03', img:'F1DCF6DC-785E-4B9A-879C-EEF219AE5253', name:'Ortodoncia',          tagline:'Alineación perfecta',             color:'#EC3B79', icon:'⬡', gradient:'linear-gradient(135deg,#EC3B79 0%,#9B59B6 100%)', desc:'Brackets tradicionales, estéticos y alineadores invisibles. Tratamos maloclusiones en todas sus formas con resultados precisos y duraderos.' },
+  { num:'04', img:'DA6A0C63-4911-492D-800C-DADE580BE474', name:'Periodoncia',         tagline:'Salud de encías',                 color:'#00B894', icon:'✿', gradient:'linear-gradient(135deg,#00B894 0%,#1E8ED0 100%)', desc:'Diagnóstico y tratamiento de enfermedades periodontales. Curetaje, cirugía y mantenimiento para una salud gingival óptima.' },
+  { num:'05', img:'192ED7D2-539B-4541-90E9-4C62CE36508E', name:'Endodoncia',          tagline:'Sin dolor, con cuidado',          color:'#E17055', icon:'❋', gradient:'linear-gradient(135deg,#E17055 0%,#FAB0EA 100%)', desc:'Tratamientos de conducto con tecnología rotatoria y anestesia profunda. Salvamos piezas comprometidas con máxima efectividad.' },
+  { num:'06', img:'66F0762E-958B-4079-985B-3348D16A867E', name:'Odontopediatría',     tagline:'Para los más chicos',             color:'#6C5CE7', icon:'★', gradient:'linear-gradient(135deg,#6C5CE7 0%,#EC3B79 100%)', desc:'Atención especializada para niños en un ambiente amigable. Sellantes, fluoruros, prevención y educación en salud bucal desde la primera infancia.' },
 ]
 
 const CARD_H  = 86
@@ -81,13 +95,12 @@ function MobileServiciosSlide({ active }: { active: boolean }) {
                 minHeight: 0,
               }}
             >
-              {/* Color strip */}
-              <div style={{
-                width: 42, flexShrink: 0, background: svc.gradient,
-                display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 3,
-              }}>
-                <span style={{ fontSize: '15px', lineHeight: 1 }}>{svc.icon}</span>
-                <span style={{ fontFamily: 'inherit', fontSize: '7px', fontWeight: 800, color: 'rgba(255,255,255,0.65)', letterSpacing: '0.04em' }}>{svc.num}</span>
+              {/* Foto real + tinte */}
+              <div style={{ width: 'clamp(64px, 22vw, 96px)', flexShrink: 0, position: 'relative', overflow: 'hidden' }}>
+                <img src={thumb(svc.img)} alt="" loading="lazy" decoding="async"
+                  style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
+                <div style={{ position: 'absolute', inset: 0, background: svc.gradient, opacity: 0.45 }} />
+                <span style={{ position: 'absolute', left: 6, bottom: 4, fontFamily: 'inherit', fontSize: '9px', fontWeight: 900, color: '#fff', textShadow: '0 1px 4px rgba(0,0,0,0.6)' }}>{svc.num}</span>
               </div>
               {/* Text */}
               <div style={{
@@ -95,8 +108,8 @@ function MobileServiciosSlide({ active }: { active: boolean }) {
                 display: 'flex', alignItems: 'center', padding: '0 12px', gap: 8,
               }}>
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <p style={{ fontFamily: 'inherit', fontSize: 'clamp(11px,3vw,14px)', fontWeight: 700, color: '#fff', margin: 0, lineHeight: 1.2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{svc.name}</p>
-                  <p style={{ fontFamily: 'inherit', fontSize: '10px', color: 'rgba(255,255,255,0.38)', margin: '2px 0 0', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{svc.tagline}</p>
+                  <p style={{ fontFamily: 'inherit', fontSize: 'clamp(13px,3.8vw,16px)', fontWeight: 800, color: '#fff', margin: 0, lineHeight: 1.15, overflowWrap: 'anywhere' }}>{svc.name}</p>
+                  <p style={{ fontFamily: 'inherit', fontSize: '11px', color: 'rgba(255,255,255,0.6)', margin: '3px 0 0', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{svc.tagline}</p>
                 </div>
                 <svg width="13" height="13" viewBox="0 0 14 14" fill="none" style={{ flexShrink: 0, color: svc.color }}>
                   <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
@@ -454,13 +467,13 @@ export function ServiciosSlide({ active }: ServiciosSlideProps) {
                       transform: isActive ? 'translateX(-6px)' : 'translateX(0)',
                       cursor:'pointer',
                     }}>
-                    {/* Left gradient block */}
-                    <div style={{
-                      width:'52px', flexShrink:0, background:svc.gradient,
-                      display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', gap:'6px',
-                    }}>
-                      <span style={{fontSize:'18px',lineHeight:1,filter:'drop-shadow(0 2px 4px rgba(0,0,0,0.4))'}}>{svc.icon}</span>
-                      <span style={{fontFamily:'inherit',fontSize:'8px',fontWeight:800,color:'rgba(255,255,255,0.7)',letterSpacing:'0.05em'}}>{svc.num}</span>
+                    {/* Foto + tinte del color del servicio */}
+                    <div style={{ width:'78px', flexShrink:0, position:'relative', overflow:'hidden' }}>
+                      <img src={thumb(svc.img)} alt="" loading="lazy" decoding="async"
+                        style={{ position:'absolute', inset:0, width:'100%', height:'100%', objectFit:'cover',
+                          transform: isActive ? 'scale(1.12)' : 'scale(1)', transition:'transform 0.5s cubic-bezier(.16,1,.3,1)' }}/>
+                      <div style={{ position:'absolute', inset:0, background:svc.gradient, opacity: isActive ? 0.25 : 0.55, transition:'opacity 0.3s' }}/>
+                      <span style={{ position:'absolute', left:6, bottom:5, fontFamily:'inherit', fontSize:'9px', fontWeight:900, color:'#fff', letterSpacing:'0.05em', textShadow:'0 1px 4px rgba(0,0,0,0.6)' }}>{svc.num}</span>
                     </div>
                     {/* Content */}
                     <div style={{
@@ -471,7 +484,7 @@ export function ServiciosSlide({ active }: ServiciosSlideProps) {
                       transition:'background 0.22s',
                     }}>
                       <div style={{flex:1,minWidth:0}}>
-                        <p style={{fontFamily:'inherit',fontSize:'clamp(11px,1.1vw,14px)',fontWeight:700,color:'#fff',margin:0,letterSpacing:'-0.01em',lineHeight:1.2,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{svc.name}</p>
+                        <p style={{fontFamily:'inherit',fontSize:'clamp(12px,1.05vw,14px)',fontWeight:700,color:'#fff',margin:0,letterSpacing:'-0.01em',lineHeight:1.2,overflowWrap:'anywhere'}}>{svc.name}</p>
                         <p style={{fontFamily:'inherit',fontSize:'10px',color:'rgba(255,255,255,0.38)',margin:'4px 0 0',letterSpacing:'0.04em'}}>{svc.tagline}</p>
                       </div>
                       <svg width="14" height="14" viewBox="0 0 14 14" fill="none"
@@ -513,56 +526,58 @@ export function ServiciosSlide({ active }: ServiciosSlideProps) {
         {/* Content wrapper — stable ref, never conditionally removed */}
         <div ref={contentRef} style={{ display:'flex', width:'100%', height:'100%' }}>
 
-          {/* Left — name */}
-          <div style={{
-            width:'40%', background:'rgba(0,0,0,0.22)',
-            display:'flex', flexDirection:'column', justifyContent:'space-between',
-            padding:'clamp(24px,3.5vh,44px) clamp(20px,2.8vw,40px)',
-            flexShrink:0,
-          }}>
-            <span style={{fontFamily:'inherit',fontSize:'10px',fontWeight:700,color:'rgba(255,255,255,0.38)',letterSpacing:'0.35em',textTransform:'uppercase'}}>
-              {s.num} · Servicio
-            </span>
-            <div>
-              <div style={{fontSize:'clamp(2.2rem,4.5vw,4rem)',marginBottom:'16px',filter:'drop-shadow(0 4px 12px rgba(0,0,0,0.3))'}}>
-                {s.icon}
-              </div>
-              <h3 style={{fontFamily:'inherit',fontSize:'clamp(1.6rem,3.2vw,3rem)',fontWeight:900,color:'#fff',margin:'0 0 16px',lineHeight:0.95,letterSpacing:'-0.04em',textShadow:'0 4px 32px rgba(0,0,0,0.3)'}}>
-                {s.name.toUpperCase()}
-              </h3>
-              <div style={{width:40,height:3,background:'rgba(255,255,255,0.5)',borderRadius:2}}/>
-            </div>
-            <span style={{fontFamily:'inherit',fontSize:'clamp(5rem,11vw,9rem)',fontWeight:900,color:'rgba(255,255,255,0.06)',lineHeight:1,letterSpacing:'-0.05em',userSelect:'none',alignSelf:'flex-end'}}>
+          {/* Izquierda — foto real */}
+          <div style={{ width:'42%', flexShrink:0, position:'relative', overflow:'hidden' }}>
+            <img key={s.img} src={full(s.img)} alt={s.name} decoding="async"
+              style={{ position:'absolute', inset:0, width:'100%', height:'100%', objectFit:'cover' }}/>
+            <div style={{ position:'absolute', inset:0, background:`linear-gradient(180deg, transparent 45%, rgba(0,0,0,0.55) 100%), ${s.gradient}`, opacity:0.45, mixBlendMode:'multiply' }}/>
+            <span style={{
+              position:'absolute', left:'clamp(16px,2vw,28px)', bottom:'clamp(10px,1.5vh,20px)',
+              fontFamily:'inherit', fontSize:'clamp(4rem,8vw,7rem)', fontWeight:900, color:'rgba(255,255,255,0.85)',
+              lineHeight:1, letterSpacing:'-0.05em', textShadow:'0 6px 30px rgba(0,0,0,0.45)', userSelect:'none',
+            }}>
               {s.num}
             </span>
           </div>
 
-          {/* Right — description */}
+          {/* Derecha — nombre + descripción + CTA */}
           <div style={{
-            flex:1, background:'rgba(0,0,0,0.46)',
-            backdropFilter:'blur(10px)', WebkitBackdropFilter:'blur(10px)',
+            flex:1, minWidth:0, background:'rgba(0,0,0,0.46)',
             display:'flex', flexDirection:'column', justifyContent:'center',
-            padding:'clamp(24px,4vh,50px) clamp(24px,3.5vw,50px)', gap:'clamp(16px,2.5vh,26px)',
+            padding:'clamp(24px,4vh,50px) clamp(24px,3vw,46px)', gap:'clamp(14px,2.2vh,24px)',
             borderLeft:'1px solid rgba(255,255,255,0.1)',
           }}>
-            <p style={{fontFamily:'inherit',fontSize:'clamp(12px,1.3vw,16px)',color:'rgba(255,255,255,0.82)',lineHeight:1.72,margin:0}}>
+            <span style={{fontFamily:'inherit',fontSize:'10px',fontWeight:700,color:'rgba(255,255,255,0.5)',letterSpacing:'0.35em',textTransform:'uppercase'}}>
+              {s.icon} {s.num} · Servicio
+            </span>
+            <h3 lang="es" style={{
+              fontFamily:'inherit',
+              /* ancho del panel (50vw, máx 800) × 58% − padding horizontal */
+              fontSize: fitTitle(s.name, 'min(50vw, 800px) * 0.58 - 2 * clamp(24px, 3vw, 46px)', 'clamp(1.8rem, 3vw, 3rem)'),
+              fontWeight:900, color:'#fff', margin:0, lineHeight:0.95, letterSpacing:'-0.04em',
+              textShadow:'0 4px 32px rgba(0,0,0,0.3)', overflowWrap:'break-word',
+            }}>
+              {s.name.toUpperCase()}
+            </h3>
+            <div style={{width:40,height:3,background:s.gradient,borderRadius:2}}/>
+            <p style={{fontFamily:'inherit',fontSize:'clamp(13px,1.1vw,15.5px)',color:'rgba(255,255,255,0.85)',lineHeight:1.7,margin:0}}>
               {s.desc}
             </p>
-            <div style={{display:'flex',gap:'12px',alignItems:'center'}}>
-              <button style={{
+            <div style={{display:'flex',gap:'12px',alignItems:'center',flexWrap:'wrap'}}>
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" style={{
                 display:'inline-flex',alignItems:'center',gap:'10px',
                 background:'linear-gradient(135deg,#EC3B79,#9B59B6)',
                 borderRadius:'999px', padding:'13px 28px',
                 fontSize:'11px',fontWeight:800,letterSpacing:'0.2em',
-                color:'#fff',textTransform:'uppercase',border:'1.5px solid rgba(255,255,255,0.2)',cursor:'pointer',
-                boxShadow:'0 8px 32px rgba(236,59,121,0.5)',
+                color:'#fff',textTransform:'uppercase',border:'1.5px solid rgba(255,255,255,0.2)',textDecoration:'none',
+                boxShadow:'0 8px 32px rgba(236,59,121,0.5)', whiteSpace:'nowrap',
               }}>
                 PEDIR TURNO
                 <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
                   <path d="M2 6h8M7 3l3 3-3 3" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
-              </button>
-              <span style={{fontFamily:'inherit',fontSize:'10px',color:'rgba(255,255,255,0.32)',letterSpacing:'0.12em',textTransform:'uppercase'}}>
+              </a>
+              <span style={{fontFamily:'inherit',fontSize:'10px',color:'rgba(255,255,255,0.4)',letterSpacing:'0.12em',textTransform:'uppercase'}}>
                 Consulta sin cargo
               </span>
             </div>

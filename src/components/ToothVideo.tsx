@@ -34,6 +34,8 @@ export function ToothVideo({ active, parallax }: ToothVideoProps) {
         y: -20,
         duration: 0.65,
         ease: 'power2.in',
+        // No decodificar video que no se ve
+        onComplete: () => videoRef.current?.pause(),
       })
     }
   }, [active])

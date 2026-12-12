@@ -19,7 +19,7 @@ export interface SlideData {
 }
 
 export const WHATSAPP_URL =
-  'https://wa.me/5491100000000?text=Hola!%20Quiero%20pedir%20un%20turno%20en%20Risus%20Dental'
+  'https://wa.me/message/3VPWLGCJWYW5O1'
 
 export const slides: SlideData[] = [
   {
@@ -48,7 +48,6 @@ export const slides: SlideData[] = [
     shape: 'icosahedron',
     ctaText: 'PEDIR TURNO',
     photo: '/rodrigo.webp',
-    matricula: 'M.N 111111',
   },
   {
     id: 3,
@@ -89,16 +88,16 @@ export const slides: SlideData[] = [
   },
   {
     id: 6,
-    label: 'Comunidad',
+    label: 'Muro del amor',
     // id stays 6 — array index is what matters for navigation
-    headlineTop: 'LO DICEN',
-    headlineBottom: 'ELLOS',
-    subtitle: 'Reseñas reales, reels y la comunidad que nos eligió.',
+    headlineTop: 'EL MURO',
+    headlineBottom: 'DEL AMOR',
+    subtitle: 'Reseñas reales de Google de quienes nos eligieron.',
     accentColor: '#9B59B6',
     bgGradient:
       'linear-gradient(135deg, #1a0533 0%, #2d1b69 25%, #1E8ED0 55%, #0f2a4a 80%, #1a0533 100%)',
     shape: 'none',
-    ctaText: 'VER COMUNIDAD',
+    ctaText: 'VER RESEÑAS',
   },
   {
     id: 7,
